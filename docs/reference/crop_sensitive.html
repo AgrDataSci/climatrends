@@ -19,7 +19,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">climatrends</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.2</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.3.0</span>
       </span>
     </div>
 
@@ -120,18 +120,20 @@ day to capture the climate data</p></dd>
 </dl></div>
     <div id="value">
     <h2>Value</h2>
-    <p>A dataframe with crop sensitive indices with n colunms depending on the
+    <p>A dataframe with crop sensitive indices with n columns depending on the
  number of thresholds passed to each index:</p>
 <dl><dt>hts_mean</dt>
 <dd><p>high temperature stress using daily MEAN temperature,
- and given as percentage number of days a certain threshold is exceeded</p></dd>
+ and given as the proportion (0 to 1) of days with data in which a
+ certain threshold is exceeded</p></dd>
 
 <dt>hts_max</dt>
 <dd><p>high temperature stress using daily MAX temperature,
- and given as percentage number of days a certain threshold is exceeded</p></dd>
+ and given as the proportion (0 to 1) of days with data in which a
+ certain threshold is exceeded</p></dd>
 
 <dt>hse</dt>
-<dd><p>heat stress event, and given as percentage number of days a
+<dd><p>heat stress event, and given as the proportion (0 to 1) of days
  a certain threshold is exceeded for at least two consecutive days</p></dd>
 
 <dt>hse_ms</dt>
@@ -147,8 +149,8 @@ day to capture the climate data</p></dd>
  and given as max(Tmax - threshold, 0)</p></dd>
 
 <dt>lethal</dt>
-<dd><p>lethal temperatures, defined as percentage of days during the
- timeseries where daily MEAN temperature exceeds a given threshold</p></dd>
+<dd><p>lethal temperatures, defined as the proportion (0 to 1) of
+ days with data in which daily MEAN temperature exceeds a given threshold</p></dd>
 
 </dl></div>
     <div id="details">
@@ -200,10 +202,10 @@ day to capture the climate data</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1:        1.00        0.94        0.30       1.00       0.82       0.44   1.00</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    hse_ms_31 cdi_mean_22 cdi_mean_23 cdi_mean_24 cdi_max_27 cdi_max_28</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>        &lt;dbl&gt;       &lt;dbl&gt;       &lt;dbl&gt;       &lt;dbl&gt;      &lt;dbl&gt;      &lt;dbl&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1:     50.00       19.74       18.74       17.74      10.10       9.10</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1:     50.00       15.10       14.10       13.10      14.74      13.74</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    cdi_max_29 lethal_43 lethal_46 lethal_49</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>         &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1:       8.10      0.00      0.00      0.00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1:      12.74      0.00      0.00      0.00</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">###############################################</span></span></span>
 <span class="r-in"><span></span></span>
@@ -228,27 +230,27 @@ day to capture the climate data</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 10:        0.00        0.00        0.00       0.00       0.00       0.00   0.00</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     hse_ms_31 cdi_mean_22 cdi_mean_23 cdi_mean_24 cdi_max_27 cdi_max_28</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>         &lt;dbl&gt;       &lt;dbl&gt;       &lt;dbl&gt;       &lt;dbl&gt;      &lt;dbl&gt;      &lt;dbl&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1:       9.00       11.40       10.40        9.40       0.00       0.00</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2:       9.00       12.81       11.81       10.81       0.00       0.00</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3:       9.00        9.88        8.88        7.88       0.00       0.00</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4:       0.00        5.23        4.23        3.23       0.00       0.00</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5:       9.00       10.47        9.47        8.47       0.00       0.00</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6:       0.00        5.29        4.29        3.29       0.00       0.00</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7:       9.00       10.47        9.47        8.47       0.00       0.00</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8:       9.00        9.41        8.41        7.41       0.00       0.00</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9:       9.00       10.04        9.04        8.04       0.00       0.00</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10:      0.00        6.36        5.36        4.36       0.00       0.00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1:       9.00        0.00        0.00        0.00       6.40       5.40</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2:       9.00        0.06        0.00        0.00       7.81       6.81</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3:       9.00        0.00        0.00        0.00       4.88       3.88</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4:       0.00        0.00        0.00        0.00       0.23       0.00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5:       9.00        0.00        0.00        0.00       5.47       4.47</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6:       0.00        0.00        0.00        0.00       0.29       0.00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7:       9.00        0.00        0.00        0.00       5.47       4.47</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8:       9.00        0.00        0.00        0.00       4.41       3.41</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9:       9.00        0.00        0.00        0.00       5.04       4.04</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10:      0.00        0.00        0.00        0.00       1.36       0.36</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     cdi_max_29 lethal_43 lethal_46 lethal_49</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1:        0.00      0.00      0.00      0.00</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2:        0.00      0.00      0.00      0.00</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3:        0.00      0.00      0.00      0.00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1:        4.40      0.00      0.00      0.00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2:        5.81      0.00      0.00      0.00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3:        2.88      0.00      0.00      0.00</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 4:        0.00      0.00      0.00      0.00</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5:        0.00      0.00      0.00      0.00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5:        3.47      0.00      0.00      0.00</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 6:        0.00      0.00      0.00      0.00</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7:        0.00      0.00      0.00      0.00</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8:        0.00      0.00      0.00      0.00</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9:        0.00      0.00      0.00      0.00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7:        3.47      0.00      0.00      0.00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8:        2.41      0.00      0.00      0.00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9:        3.04      0.00      0.00      0.00</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 10:       0.00      0.00      0.00      0.00</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># or change the thresholds based on the crop physiology</span></span></span>
@@ -259,28 +261,28 @@ day to capture the climate data</p></dd>
 <span class="r-in"><span>               hts_max.threshold <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">31</span>, <span class="fl">33</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     hts_mean_24 hts_max_31 hts_max_33 hse_31 hse_ms_31 cdi_mean_22 cdi_mean_23</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>           &lt;dbl&gt;      &lt;dbl&gt;      &lt;dbl&gt;  &lt;dbl&gt;     &lt;dbl&gt;       &lt;dbl&gt;       &lt;dbl&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1:         0.00       1.00       1.00   1.00      9.00       11.40       10.40</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2:         0.00       1.00       1.00   1.00      9.00       12.81       11.81</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3:         0.00       1.00       0.00   1.00      9.00        9.88        8.88</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4:         0.00       0.00       0.00   0.00      0.00        5.23        4.23</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5:         0.00       1.00       0.00   1.00      9.00       10.47        9.47</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6:         0.00       0.00       0.00   0.00      0.00        5.29        4.29</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7:         0.00       1.00       0.00   1.00      9.00       10.47        9.47</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8:         0.00       1.00       0.00   1.00      9.00        9.41        8.41</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9:         0.00       1.00       0.00   1.00      9.00       10.04        9.04</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10:        0.00       0.00       0.00   0.00      0.00        6.36        5.36</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1:         0.00       1.00       1.00   1.00      9.00        0.00        0.00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2:         0.00       1.00       1.00   1.00      9.00        0.06        0.00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3:         0.00       1.00       0.00   1.00      9.00        0.00        0.00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4:         0.00       0.00       0.00   0.00      0.00        0.00        0.00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5:         0.00       1.00       0.00   1.00      9.00        0.00        0.00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6:         0.00       0.00       0.00   0.00      0.00        0.00        0.00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7:         0.00       1.00       0.00   1.00      9.00        0.00        0.00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8:         0.00       1.00       0.00   1.00      9.00        0.00        0.00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9:         0.00       1.00       0.00   1.00      9.00        0.00        0.00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10:        0.00       0.00       0.00   0.00      0.00        0.00        0.00</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     cdi_mean_24 cdi_max_27 cdi_max_28 cdi_max_29 lethal_43 lethal_46 lethal_49</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>           &lt;dbl&gt;      &lt;dbl&gt;      &lt;dbl&gt;      &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1:         9.40       0.00       0.00       0.00      0.00      0.00      0.00</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2:        10.81       0.00       0.00       0.00      0.00      0.00      0.00</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3:         7.88       0.00       0.00       0.00      0.00      0.00      0.00</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4:         3.23       0.00       0.00       0.00      0.00      0.00      0.00</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5:         8.47       0.00       0.00       0.00      0.00      0.00      0.00</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6:         3.29       0.00       0.00       0.00      0.00      0.00      0.00</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7:         8.47       0.00       0.00       0.00      0.00      0.00      0.00</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8:         7.41       0.00       0.00       0.00      0.00      0.00      0.00</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9:         8.04       0.00       0.00       0.00      0.00      0.00      0.00</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10:        4.36       0.00       0.00       0.00      0.00      0.00      0.00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1:         0.00       6.40       5.40       4.40      0.00      0.00      0.00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2:         0.00       7.81       6.81       5.81      0.00      0.00      0.00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3:         0.00       4.88       3.88       2.88      0.00      0.00      0.00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4:         0.00       0.23       0.00       0.00      0.00      0.00      0.00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5:         0.00       5.47       4.47       3.47      0.00      0.00      0.00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6:         0.00       0.29       0.00       0.00      0.00      0.00      0.00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7:         0.00       5.47       4.47       3.47      0.00      0.00      0.00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8:         0.00       4.41       3.41       2.41      0.00      0.00      0.00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9:         0.00       5.04       4.04       3.04      0.00      0.00      0.00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10:        0.00       1.36       0.36       0.00      0.00      0.00      0.00</span>
 </code></pre></div>
     </div>
   </div>

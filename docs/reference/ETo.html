@@ -19,7 +19,7 @@ is available locally."><meta property="og:image" content="/logo.svg"><!-- mathja
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">climatrends</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.2</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.3.0</span>
       </span>
     </div>
 
@@ -149,11 +149,11 @@ of annual daytime hours (p = 0.27 by default)</p></dd>
  of daytime hours in the given month and latitude. Otherwise <var>p</var> is set
  to 0.27 as default.</p>
 <p>The <code>array</code> method assumes that <var>object</var> contains climate data available
- in your R section; this requires an array with two dimensions, 1st dimension
+ in your R session; this requires an array with two dimensions, 1st dimension
  contains the day temperature and 2nd dimension the night temperature,
  see help("temp_dat", package = "climatrends") for an example on input structure.</p>
-<p>The <code>data.frame</code> method and the <code>sf</code> method assumes that the climate data
- will be fetched from a remote (cloud) source that be adjusted using the argument
+<p>The <code>data.frame</code> method and the <code>sf</code> method assume that the climate data
+ will be fetched from a remote (cloud) source that can be set using the argument
  <var>data.from</var>.</p>
 <p>Additional arguments:</p>
 <p><code>last.day</code>: an object (optional to <var>span</var>) of class <code>Date</code> or

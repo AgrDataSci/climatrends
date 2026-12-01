@@ -1,4 +1,4 @@
-climatrends 1.3.0 (2026-10-31)
+climatrends 1.3.0 (2026-12-02)
 =========================
 
 This release fixes the NASA POWER requests for `sf` objects and several

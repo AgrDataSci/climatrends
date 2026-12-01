@@ -38,7 +38,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">climatrends</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.2</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.3.0</span>
       </span>
     </div>
 
@@ -108,7 +108,7 @@ available in the package <code>climatrends</code>.</p>
 <div class="section level2">
 <h2 id="growing-degree-days">Growing degree-days<a class="anchor" aria-label="anchor" href="#growing-degree-days"></a>
 </h2>
-<p>Growing degree-days (gdd) is an heuristic tool in phenology that
+<p>Growing degree-days (gdd) is a heuristic tool in phenology that
 measures heat accumulation and is used to predict plant and animal
 development rates<span class="citation"><sup>1</sup></span>. Growing
 degree-days are calculated by taking the integral of warmth above a base
@@ -142,7 +142,7 @@ to
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mn>0</mn></msub><annotation encoding="application/x-tex">T_{0}</annotation></semantics></math>
 if
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi>m</mi><mi>e</mi><mi>a</mi><mi>n</mi></mrow></msub><mo>&lt;</mo><msub><mi>T</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">T_{mean} &lt; T_{0}</annotation></semantics></math>
-and is expressed as follow.</p>
+and is expressed as follows.</p>
 <p>Equation [2]</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mi>D</mi><mi>D</mi><mo>=</mo><mi>m</mi><mi>a</mi><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><msub><mi>T</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mo>+</mo><msub><mi>T</mi><mrow><mi>m</mi><mi>i</mi><mi>n</mi></mrow></msub></mrow><mn>2</mn></mfrac><mo>−</mo><msub><mi>T</mi><mn>0</mn></msub><mo>,</mo><mspace width="0.278em"></mspace><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex"> GDD = max \left(\frac{T_{max} + T_{min}}{2} - T_{0}, \; 0 \right)</annotation></semantics></math></p>
 <p>The variant b, is calculated using Equation 1, but adjusts
@@ -170,7 +170,7 @@ threshold
 (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><msub><mn>0</mn><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub></msub><annotation encoding="application/x-tex">T_{0_{max}}</annotation></semantics></math>),
 resulting in limited development, the minimum temperature is adjusted
 using Equation 3 and the maximum temperature is adjusted to a maximum
-base temperature as follow.</p>
+base temperature as follows.</p>
 <p>Equation [4]</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mo>&gt;</mo><msub><mi>T</mi><msub><mn>0</mn><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub></msub><mspace width="0.278em"></mspace><mo>→</mo><mspace width="0.278em"></mspace><msub><mi>T</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mo>=</mo><msub><mi>T</mi><msub><mn>0</mn><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub></msub></mrow><annotation encoding="application/x-tex"> T_{max} &gt; T_{0_{max}} \; \rightarrow \; T_{max} = T_{0_{max}} </annotation></semantics></math></p>
 <p>where
@@ -194,16 +194,20 @@ will calculate the growing degree-days
 (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mi>d</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">gdd</annotation></semantics></math>)
 and sum up the values until it reaches 105
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi></mi><mo>∘</mo></msup><mi>C</mi></mrow><annotation encoding="application/x-tex">^\circ C</annotation></semantics></math>
-and return the number of days required in the given season
-(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mi>D</mi><msub><mi>D</mi><mi>r</mi></msub></mrow><annotation encoding="application/x-tex">GDD_{r}</annotation></semantics></math>),
-as follows.</p>
+and return the number of days in the given season
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mi>D</mi><msub><mi>D</mi><mi>r</mi></msub></mrow><annotation encoding="application/x-tex">GDD_{r}</annotation></semantics></math>)
+whose accumulated degree-days do not exceed this value, as follows.</p>
 <div style="page-break-after: always;"></div>
 <p>Equation [5]</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∥</mo><mi>G</mi><mi>D</mi><msub><mi>D</mi><mi>r</mi></msub><mo>∥</mo><mspace width="0.222em"></mspace><mo>=</mo><mspace width="0.278em"></mspace><mi>g</mi><mi>g</mi><msub><mi>d</mi><mn>1</mn></msub><mspace width="0.278em"></mspace><mo>+</mo><mspace width="0.278em"></mspace><mi>.</mi><mi>.</mi><mi>.</mi><mspace width="0.278em"></mspace><mo>+</mo><mspace width="0.278em"></mspace><mi>g</mi><mi>d</mi><msub><mi>d</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\parallel GDD_{r} \parallel \: = \; ggd_1 \;+ \; ...  \; +  \; gdd_n</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mi>D</mi><msub><mi>D</mi><mi>r</mi></msub><mo>=</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">{</mo><mi>n</mi><mo>:</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mi>g</mi><mi>d</mi><msub><mi>d</mi><mi>i</mi></msub><mo>≤</mo><mi>D</mi><mo stretchy="true" form="postfix">}</mo></mrow></mrow><annotation encoding="application/x-tex">GDD_{r} = \max \left\{ n : \sum_{i=1}^{n} gdd_i \le D \right\}</annotation></semantics></math></p>
 <p>where
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mi>D</mi><msub><mi>D</mi><mi>r</mi></msub></mrow><annotation encoding="application/x-tex">GDD_{r}</annotation></semantics></math>
-is the length of the vector with accumulated degree-days from day 1 to
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>.</p>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mi>d</mi><msub><mi>d</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">gdd_i</annotation></semantics></math>
+is the degree-days of day
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+is the required accumulated degree-days (argument
+<code>degree.days</code>).</p>
 </div>
 <div class="section level2">
 <h2 id="late-spring-frost">Late-spring frost<a class="anchor" aria-label="anchor" href="#late-spring-frost"></a>
@@ -213,7 +217,7 @@ accumulation of warmth. Frost damage is a known issue in temperate and
 boreal regions, it is associated with the formation of extracellular ice
 crystals that cause damage in the membranes<span class="citation"><sup>3</sup></span>. Freezing occurring after an
 advanced phenological stage during spring may harm some plant species,
-resulting in lost of productivity in crop systems<span class="citation"><sup>4</sup></span> and important ecological
+resulting in loss of productivity in crop systems<span class="citation"><sup>4</sup></span> and important ecological
 impacts<span class="citation"><sup>5</sup></span>.</p>
 <p>The function <code><a href="../reference/late_frost.html">late_frost()</a></code> supports the computation of
 late-spring frost events. The function counts for the number of freezing
@@ -224,12 +228,12 @@ freezing temperature but also no accumulation of growing degree-days)
 and warming (when growing degree-days are accumulated enabling the
 development of the target organism). Additionally the function returns
 the first day of the events. The function calculates the growing
-degree-days applying the variant b (Eq. 3), which can be adjusted using
-the argument <code>equation</code> passed to <code><a href="../reference/GDD.html">GDD()</a></code> as
-explained in the later section. The main inputs are a vector with
-maximum and minimum temperatures to compute the degree-days, a vector of
-dates (argument <code>date</code>), and, if needed, the
-<code>tbase</code> and <code>tfrost</code>, set by default to 4 and -2
+degree-days applying the variant b (Eq. 3), which can be changed with
+the argument <code>equation</code>, as described for <code><a href="../reference/GDD.html">GDD()</a></code>
+above. The main inputs are a vector with maximum and minimum
+temperatures to compute the degree-days, a vector of dates (argument
+<code>dates</code>), and, if needed, the <code>tbase</code> and
+<code>tfrost</code>, set by default to 4 and -2
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi></mi><mo>∘</mo></msup><mi>C</mi></mrow><annotation encoding="application/x-tex">^\circ C</annotation></semantics></math>.</p>
 </div>
 <div class="section level2">
@@ -248,9 +252,14 @@ temperature threshold(s) which can be adjusted by using the arguments
 <code>*.threshold</code>. Where the <code>*</code> means the index. For
 example, to change the defaults for hts_max (high temperature stress), a
 vector with the temperature thresholds is passed through the argument
-<code>hts_max.thresholds</code>.</p>
+<code>hts_max.threshold</code>.</p>
 <p>Table 3: Crop sensitive indices computed by climatrends.</p>
 <table class="table">
+<colgroup>
+<col width="16%">
+<col width="32%">
+<col width="51%">
+</colgroup>
 <thead><tr class="header">
 <th><strong>Index</strong></th>
 <th><strong>Definition</strong></th>
@@ -259,37 +268,42 @@ vector with the temperature thresholds is passed through the argument
 <tbody>
 <tr class="odd">
 <td>hts_mean</td>
-<td>High temperature stress using tmean</td>
+<td>High temperature stress, proportion of days with tmean above the
+threshold</td>
 <td>32, 35, 38 °C</td>
 </tr>
 <tr class="even">
 <td>hts_max</td>
-<td>High temperature stress using tmax</td>
+<td>High temperature stress, proportion of days with tmax above the
+threshold</td>
 <td>36, 39, 42 °C</td>
 </tr>
 <tr class="odd">
 <td>hse</td>
-<td>Heat stress event</td>
+<td>Heat stress event, proportion of days in spells of at least two
+consecutive days with tmax above the threshold</td>
 <td>31 °C</td>
 </tr>
 <tr class="even">
 <td>hse_ms</td>
-<td>Heat stress event for at least two consecutive days</td>
+<td>Heat stress event, maximum length of a spell of at least two
+consecutive days with tmax above the threshold</td>
 <td>31 °C</td>
 </tr>
 <tr class="odd">
 <td>cdi_mean</td>
-<td>Crop duration index</td>
+<td>Crop duration index, max(mean tmean - threshold, 0)</td>
 <td>22, 23, 24 °C</td>
 </tr>
 <tr class="even">
 <td>cdi_max</td>
-<td>Crop duration index max temperature</td>
+<td>Crop duration index, max(mean tmax - threshold, 0)</td>
 <td>27, 28, 29 °C</td>
 </tr>
 <tr class="odd">
 <td>lethal</td>
-<td>Lethal temperatures</td>
+<td>Lethal temperatures, proportion of days with tmean above the
+threshold</td>
 <td>43, 46, 49 °C</td>
 </tr>
 </tbody>
@@ -299,7 +313,7 @@ climate on a given plant’s water need<span class="citation"><sup>7</sup></span
 applies the Blaney-Criddle method, a general theoretical method used
 when only air-temperature is available locally. It should be noted that
 this method is not very accurate and aims to provide the order of
-magnitude of evapotranspitation. The reference evapotranspiration is
+magnitude of evapotranspiration. The reference evapotranspiration is
 calculated using the following equation.</p>
 <p>Equation [6]</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mi>T</mi><mi>o</mi><mo>=</mo><mi>p</mi><mo>×</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.46</mn><mo>×</mo><mfrac><mrow><msub><mi>T</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mo>+</mo><msub><mi>T</mi><mrow><mi>m</mi><mi>i</mi><mi>n</mi></mrow></msub></mrow><mn>2</mn></mfrac><mo>+</mo><mn>8</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>×</mo><msub><mi>K</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">ETo = p \times \left(0.46 \times \frac{T_{max} + T_{min}}{2} + 8 \right) \times K_c</annotation></semantics></math></p>

@@ -38,7 +38,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">climatrends</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.2</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.3.0</span>
       </span>
     </div>
 
@@ -187,8 +187,8 @@ Innlandet county, Norway:</p>
 <span></span>
 <span><span class="va">temp1</span></span></code></pre></div>
 <pre><code><span><span class="co">##    maxDT  minDT maxNT  minNT   DTR    SU    TR   CFD  WSDI  CSDI   T10p  T90p</span></span>
-<span><span class="co">##    &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt;  &lt;dbl&gt; &lt;dbl&gt;</span></span>
-<span><span class="co">## 1: 15.13 -14.86  6.77 -19.25     6     0     0   115     4     5 -15.81  9.09</span></span></code></pre>
+<span><span class="co">##    &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;int&gt;  &lt;dbl&gt; &lt;dbl&gt;</span></span>
+<span><span class="co">## 1: 15.13 -14.86  6.77 -19.25  6.07     0     0   115     4     5 -15.81  9.09</span></span></code></pre>
 <p>To compute indices for a time series, set
 <code>timeseries = TRUE</code>. The argument intervals defines the
 window size (in days) for each period:</p>
@@ -248,9 +248,9 @@ or</li>
 </ul>
 <p>For example, the Korean pine (<em>Pinus koraiensis</em>) requires 105
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi></mi><mo>∘</mo></msup><mi>C</mi></mrow><annotation encoding="application/x-tex">^\circ C</annotation></semantics></math>
-accumulated GDD to initiate photosynthesis<span class="citation"><sup>10</sup></span>. Below, we ask the function to
-compute the number of days required to reach 150 °C for a given
-location:</p>
+accumulated GDD to initiate photosynthesis<span class="citation"><sup>10</sup></span>. Below, we ask the function for
+the number of days needed to accumulate 105 °C degree-days, with a base
+temperature of 5 °C, at a location in South Korea:</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">lonlat</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>lon <span class="op">=</span> <span class="fl">129.19</span>,</span>
 <span>                    lat <span class="op">=</span> <span class="fl">36.39</span><span class="op">)</span></span>
@@ -258,11 +258,12 @@ location:</p>
 <span><span class="fu"><a href="../reference/GDD.html">GDD</a></span><span class="op">(</span><span class="va">lonlat</span>, </span>
 <span>    day.one <span class="op">=</span> <span class="st">"2019-04-01"</span>,</span>
 <span>    last.day <span class="op">=</span> <span class="st">"2019-10-01"</span>,</span>
-<span>    degree.days <span class="op">=</span> <span class="fl">150</span>, </span>
+<span>    tbase <span class="op">=</span> <span class="fl">5</span>,</span>
+<span>    degree.days <span class="op">=</span> <span class="fl">105</span>, </span>
 <span>    return.as <span class="op">=</span> <span class="st">"ndays"</span><span class="op">)</span></span></code></pre></div>
-<p>This means that 45 days were needed to accumulate 150
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi></mi><mo>∘</mo></msup><mi>C</mi></mrow><annotation encoding="application/x-tex">^\circ C</annotation></semantics></math>
-degree-days during the 2019 season.</p>
+<p>The result is the number of days, counted from <code>day.one</code>,
+whose accumulated degree-days do not exceed
+<code>degree.days</code>.</p>
 <div class="section level3">
 <h3 id="late-spring-frost">Late spring frost<a class="anchor" aria-label="anchor" href="#late-spring-frost"></a>
 </h3>
@@ -272,29 +273,27 @@ The <code><a href="../reference/late_frost.html">late_frost()</a></code> functio
 describes:</p>
 <ul>
 <li>frost duration,</li>
-<li>accumulated GDD during frost, -latency periods (no frost, no
-GDD),</li>
+<li>accumulated GDD during frost,</li>
+<li>latency periods (no frost, no GDD),</li>
 <li>warming periods (positive GDD accumulation).</li>
 </ul>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">lf</span> <span class="op">=</span> <span class="fu"><a href="../reference/late_frost.html">late_frost</a></span><span class="op">(</span><span class="va">innlandet</span><span class="op">$</span><span class="va">tmax</span>, </span>
 <span>                 <span class="va">innlandet</span><span class="op">$</span><span class="va">tmin</span>, </span>
-<span>                 dates <span class="op">=</span> <span class="va">innlandet</span><span class="op">$</span><span class="va">date</span>, </span>
-<span>                 base <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
+<span>                 dates <span class="op">=</span> <span class="va">innlandet</span><span class="op">$</span><span class="va">dates</span>, </span>
+<span>                 tbase <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">lf</span></span></code></pre></div>
-<pre><code><span><span class="co">##           date   gdd   event duration</span></span>
-<span><span class="co">##         &lt;date&gt; &lt;dbl&gt;   &lt;fct&gt;    &lt;int&gt;</span></span>
-<span><span class="co">## 1:  2019-01-01  0.00   frost      108</span></span>
-<span><span class="co">## 2:  2019-04-19  0.00  latent        1</span></span>
-<span><span class="co">## 3:  2019-04-20  0.00   frost        1</span></span>
-<span><span class="co">## 4:  2019-04-21  0.00  latent        2</span></span>
-<span><span class="co">## 5:  2019-04-23  0.00   frost        2</span></span>
-<span><span class="co">## 6:  2019-04-25  0.98 warming        6</span></span>
-<span><span class="co">## 7:  2019-05-01  0.00   frost       14</span></span>
-<span><span class="co">## 8:  2019-05-15 19.14 warming       11</span></span>
-<span><span class="co">## 9:  2019-05-26  0.00   frost        6</span></span>
-<span><span class="co">## 10: 2019-06-01 82.48 warming       31</span></span></code></pre>
+<pre><code><span><span class="co">##          date    gdd   event duration</span></span>
+<span><span class="co">##        &lt;date&gt;  &lt;dbl&gt;   &lt;fct&gt;    &lt;int&gt;</span></span>
+<span><span class="co">## 1: 2019-01-01   0.00   frost      108</span></span>
+<span><span class="co">## 2: 2019-04-19   0.66 warming        1</span></span>
+<span><span class="co">## 3: 2019-04-20   0.00   frost        1</span></span>
+<span><span class="co">## 4: 2019-04-21   5.23 warming       10</span></span>
+<span><span class="co">## 5: 2019-05-01   0.00   frost       14</span></span>
+<span><span class="co">## 6: 2019-05-15  34.71 warming       13</span></span>
+<span><span class="co">## 7: 2019-05-28   0.00   frost        4</span></span>
+<span><span class="co">## 8: 2019-06-01 124.29 warming       31</span></span></code></pre>
 </div>
 <div class="section level3">
 <h3 id="rainfall">Rainfall<a class="anchor" aria-label="anchor" href="#rainfall"></a>
@@ -302,8 +301,10 @@ GDD),</li>
 <p>Precipitation indices are available through the
 <code><a href="../reference/rainfall.html">rainfall()</a></code> function. They follow the same principles as the
 temperature indices but use daily precipitation.</p>
-<p>Below we illustrate how climatrends works with remote-sensing data
-retrieved from NASA POWER through <code>nasapower</code> package:</p>
+<p>Below we illustrate how climatrends works with gridded daily data
+from NASA POWER, fetched through the <code>nasapower</code> package.
+Rainfall from CHIRPS, fetched with the <code>chirps</code> package, can
+be passed as a matrix in the same way:</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="st"><a href="https://docs.ropensci.org/nasapower/" class="external-link">"nasapower"</a></span><span class="op">)</span></span>
 <span></span>
@@ -333,7 +334,8 @@ agroclimatic assessments and impact studies<span class="citation"><sup>3,4</sup>
 <span>               as.sf <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
 <p>Thresholds for individual indices can be modified using arguments of
 the form <code>*.threshold</code> (e.g.,
-<code>tmax.threshold</code>).</p>
+<code>hts_max.threshold = c(35, 38)</code>). Indices given as
+proportions range from 0 to 1.</p>
 </div>
 <div class="section level3">
 <h3 id="reference-evapotranspiration">Reference evapotranspiration<a class="anchor" aria-label="anchor" href="#reference-evapotranspiration"></a>

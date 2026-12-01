@@ -8,7 +8,7 @@
 \description{
 \if{html}{\figure{logo.png}{options: style='float: right' alt='logo' width='120'}}
 
-Supports analysis of trends in climate change, ecological and crop modelling.
+Computes climate indices for the analysis of climate trends and for ecological and crop modelling. Such as temperature and precipitation indices, growing degree-days, late spring frost, crop-sensitive heat stress indices and reference evapotranspiration.
 }
 \seealso{
 \strong{Useful links:}
