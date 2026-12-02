@@ -20,3 +20,5 @@
 ^data-raw$
 ^\.github$
 ^AGENTS\.md$
+^CITATION\.cff$
+^\.zenodo\.json$
