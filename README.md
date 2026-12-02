@@ -122,3 +122,5 @@ vignette("Overview", package = "climatrends")
   - You are welcome to contribute to the *climatrends* project. Please read our [contribution guidelines](CONTRIBUTING.md).
 
   - Please note that the *climatrends* project is released with a [Contributor Code of Conduct](CODE_OF_CONDUCT.md). By participating in the *climatrends* project you agree to abide by its terms.
+
+    
