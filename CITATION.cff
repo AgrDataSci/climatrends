@@ -6,6 +6,13 @@ type: software
 title: "climatrends: Climate Variability Indices for Ecological Modelling"
 version: 1.3.0
 date-released: "2026-12-02"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.3923785
+    description: Zenodo concept DOI, resolves to the latest version
+  - type: doi
+    value: 10.32614/CRAN.package.climatrends
+    description: CRAN DOI
 abstract: >-
   Computes climate indices for the analysis of climate trends and for
   ecological and crop modelling. Such as temperature and precipitation

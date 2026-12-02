@@ -6,7 +6,7 @@
 [![CRAN](https://www.r-pkg.org/badges/version/climatrends)](https://cran.r-project.org/package=climatrends)
 [![CRAN checks](https://badges.cranchecks.info/worst/climatrends.svg)](https://cran.r-project.org/web/checks/check_results_climatrends.html)
 [![Downloads](https://cranlogs.r-pkg.org/badges/climatrends)](https://cran.r-project.org/package=climatrends)
-[![DOI](https://zenodo.org/badge/239103060.svg)](https://zenodo.org/badge/latestdoi/239103060)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.3923785.svg)](https://doi.org/10.5281/zenodo.3923785)
 [![R-CMD-check](https://github.com/AgrDataSci/climatrends/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/AgrDataSci/climatrends/actions/workflows/R-CMD-check.yaml)
 [![ProjStatus](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
 [![Lifecycle](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable)
