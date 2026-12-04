@@ -160,3 +160,41 @@
   
 }
 
+
+#' Lengths of runs of consecutive TRUE values
+#' 
+#' A missing value ends a run, so a spell is never joined across a day 
+#' without data.
+#' @param x a logical vector
+#' @return an integer vector with the length of each run of TRUE, 
+#'  empty when there is none
+#' @examples
+#' .run_lengths(c(TRUE, TRUE, NA, TRUE, FALSE, TRUE))
+#' @noRd
+.run_lengths = function(x) {
+  
+  x[is.na(x)] = FALSE
+  
+  r = rle(x)
+  
+  as.integer(r$lengths[r$values])
+  
+}
+
+#' Longest run of consecutive TRUE values
+#' @param x a logical vector
+#' @return an integer, 0 when there is no TRUE value
+#' @examples
+#' .longest_run(c(TRUE, TRUE, NA, TRUE, FALSE, TRUE))
+#' @noRd
+.longest_run = function(x) {
+  
+  r = .run_lengths(x)
+  
+  if (length(r) == 0) {
+    return(0L)
+  }
+  
+  max(r)
+  
+}

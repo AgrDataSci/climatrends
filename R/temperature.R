@@ -40,6 +40,10 @@
 #'  \var{day.one} to be included in the timespan.
 #' 
 #' 
+#' Missing days: a missing day ends a spell, so CFD, WSDI and CSDI never join the 
+#'  days on either side of a gap. Percentiles, counts and totals use the days 
+#'  with data. A series with no data returns NA.
+#' 
 #' # S3 Methods
 #' 
 #' The \code{array} method assumes that \var{object} contains climate data available 
@@ -65,12 +69,12 @@
 #' 30 (degree Celsius)}
 #' \item{TR}{tropical nights, number of nights with minimum 
 #' temperature > 25 (degree Celsius)}
-#' \item{CFD}{consecutive frosty days, number of days with temperature 
-#' below 0 degree Celsius}
-#' \item{WSDI}{maximum warm spell duration, consecutive days with 
-#' temperature > 90th percentile}
-#' \item{CSDI}{maximum cold spell duration, consecutive nights with 
-#' temperature < 10th percentile}
+#' \item{CFD}{consecutive frosty days, the longest run of nights with minimum 
+#' temperature at or below 0 degree Celsius (days)}
+#' \item{WSDI}{maximum warm spell duration, the longest run of days with 
+#' maximum temperature at or above its 90th percentile (days)}
+#' \item{CSDI}{maximum cold spell duration, the longest run of nights with 
+#' minimum temperature at or below its 10th percentile (days)}
 #' \item{T10p}{the 10th percentile of night temperature (degree Celsius)}
 #' \item{T90p}{the 90th percentile of day temperature (degree Celsius)}
 #' @references 
@@ -424,34 +428,16 @@ temperature.sf <- function(object, day.one, span = NULL, ...,
 #' 
 #' .max_wsdi(x)
 #' @noRd
-.max_wsdi <- function(x) {
+.max_wsdi = function(x) {
   
   if (all(is.na(x))) {
     return(NA)
   }
   
-  q90 <- stats::quantile(x, probs = 0.9, na.rm = TRUE)
-  # days above q90 should be returned as 0s
-  ws <- as.integer(x < q90)
+  q90 = stats::quantile(x, probs = 0.9, na.rm = TRUE)
   
-  # get the lengths of each sequence of zeros (0)
-  keep <- rle(ws)$values
-  
-  keep <- keep == 0
-  
-  ws <- rle(ws)$lengths[keep]
-  
-  # if there is no value (empty()) then set as zero
-  if (length(ws) == 0) {
-    ws <- 0L
-  }
-  # if there is values, take the maximum sequence
-  if (length(ws) != 0) {
-    ws <- max(ws, na.rm = TRUE)
-    ws <- as.integer(ws)
-  }
-  
-  return(ws)
+  # days at or above q90; a missing day ends the spell
+  .longest_run(x >= q90)
   
 }
 
@@ -470,34 +456,16 @@ temperature.sf <- function(object, day.one, span = NULL, ...,
 #' .max_csdi(x)
 #' 
 #' @noRd
-.max_csdi <- function(x) {
+.max_csdi = function(x) {
 
   if (all(is.na(x))) {
     return(NA)
   }
   
-  q10 <- stats::quantile(x, probs = 0.1, na.rm = TRUE)
-  # days below q10 should be returned as 0s
-  cs <- as.integer(x > q10)
+  q10 = stats::quantile(x, probs = 0.1, na.rm = TRUE)
   
-  # get the lengths of each sequence of zeros (0)
-  keep <- rle(cs)$values
-  
-  keep <- keep == 0
-  
-  cs <- rle(cs)$lengths[keep]
-  
-  # if there is no value (empty()) then set as zero
-  if (length(cs) == 0) {
-    cs <- 0L
-  }
-  # if there is values, take the maximum sequence
-  if (length(cs) != 0) {
-    cs <- max(cs, na.rm = TRUE)
-    cs <- as.integer(cs)
-  }
-  
-  return(cs)
+  # nights at or below q10; a missing day ends the spell
+  .longest_run(x <= q10)
   
 }
 
@@ -624,43 +592,14 @@ temperature.sf <- function(object, day.one, span = NULL, ...,
 #' r[c(1,4,9:12,17)] <- 0
 #' .frosty_days(r)
 #' @noRd
-.frosty_days <- function(x) {
+.frosty_days = function(x) {
   
   if (all(is.na(x))) {
     return(NA)
   }
   
-  # the function rle is applied
-  # which looks for the sequencies of numbers
-  # in this case, zeros (0)
-  # take the maximum sequence
-  # first all values x <= 0 are converted to zero (0)
-  
-  x <- x[!is.na(x)]
-  
-  fd <- ifelse(x <= 0, 0, 
-               ifelse(x > 0, 2, x))
-  
-  # get the lengths of each sequence of zeros (0)
-  keep <- rle(fd)$values
-  
-  keep <- keep == 0
-  
-  fd <- rle(fd)$lengths[keep]
-  
-  # if there is no value (empty()) then set as zero
-  # which means there is no frosty days
-  if (length(fd) == 0) {
-    fd <- 0L
-  }
-  
-  # if there is values, take the maximum sequence
-  if (length(fd) != 0) {
-    fd <- max(fd, na.rm = TRUE)
-    fd <- as.integer(fd)
-  }
-  
-  return(fd)
+  # longest run of nights at or below 0 degrees; a missing day ends the run
+  .longest_run(x <= 0)
   
 }
 

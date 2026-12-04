@@ -60,12 +60,12 @@ and NT (degree Celsius)) }
 30 (degree Celsius)}
 \item{TR}{tropical nights, number of nights with minimum 
 temperature > 25 (degree Celsius)}
-\item{CFD}{consecutive frosty days, number of days with temperature 
-below 0 degree Celsius}
-\item{WSDI}{maximum warm spell duration, consecutive days with 
-temperature > 90th percentile}
-\item{CSDI}{maximum cold spell duration, consecutive nights with 
-temperature < 10th percentile}
+\item{CFD}{consecutive frosty days, the longest run of nights with minimum 
+temperature at or below 0 degree Celsius (days)}
+\item{WSDI}{maximum warm spell duration, the longest run of days with 
+maximum temperature at or above its 90th percentile (days)}
+\item{CSDI}{maximum cold spell duration, the longest run of nights with 
+minimum temperature at or below its 10th percentile (days)}
 \item{T10p}{the 10th percentile of night temperature (degree Celsius)}
 \item{T90p}{the 90th percentile of day temperature (degree Celsius)}
 }
@@ -96,6 +96,10 @@ Additional arguments:
 \code{days.before}: optional, an integer for the number of days before 
  \var{day.one} to be included in the timespan.
 
+
+Missing days: a missing day ends a spell, so CFD, WSDI and CSDI never join the 
+ days on either side of a gap. Percentiles, counts and totals use the days 
+ with data. A series with no data returns NA.
 
 # S3 Methods
 

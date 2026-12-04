@@ -1,3 +1,39 @@
+climatrends (development version)
+=========================
+
+Fixes for series with missing days and for high latitudes in `ETo()`.
+Results change only for series with missing days, and for `ETo()` above
+72.5 degrees, where it returned NA.
+
+### CHANGES IN RESULTS
+
+* A missing day now ends a spell in every spell index. `rainfall()` MLDS
+  and MLWS and `temperature()` CFD dropped missing days and joined the days
+  on either side of a gap into one spell. WSDI, CSDI and the heat stress
+  events in `crop_sensitive()` already stopped at a gap and do not change.
+* `crop_sensitive()` reports `hse_*` as the proportion of days with data,
+  as 1.3.0 already did for `hts_*` and `lethal_*`. With a missing day it
+  returned NA before.
+
+### BUG FIXES
+
+* `crop_sensitive()` stopped with "missing value where TRUE/FALSE needed"
+  when the maximum temperature had a missing day and no day reached the
+  `hse` threshold.
+* `ETo()` returned NA for latitudes beyond 72.5 degrees, where the daylight
+  table has no row. The table (Brouwer & Heibloem, 1986) stops at 60
+  degrees, so `p` is now taken at 60 degrees beyond it, with a warning. The
+  values between 60 and 72.5 degrees do not change, since the table already
+  repeated the 60 degree row there.
+
+### DOCUMENTATION
+
+* `GDD()` says that every equation sets negative daily values to 0, so
+  equations "default" and "a" give the same values.
+* `temperature()`, `rainfall()` and `crop_sensitive()` state the exact
+  definitions of CFD, WSDI, CSDI, R10mm, `hse` and `hse_ms`, and how
+  missing days are handled.
+
 climatrends 1.3.0 (2026-12-02)
 =========================
 

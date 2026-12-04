@@ -54,13 +54,17 @@
 #'  
 #'  \code{"default"}: GDD = ((tmax + tmin) / 2) - tbase
 #'  
-#'  \code{"a"}: adjust tmean = tbase if tmeam < tbase
+#'  \code{"a"}: adjust tmean = tbase if tmean < tbase
 #'  
 #'  \code{"b"}: adjust tmin = tbase if tmin < tbase,
 #'   adjust tmax = tbase if tmax < tbase
 #'  
 #'  \code{"c"}: adjust tmin = tbase if tmin < tbase, 
 #'   adjust tmax = tbase_max if tmax > tbase_max
+#'  
+#'  Every equation then sets negative daily values to 0, so \code{"default"}
+#'  and \code{"a"} return the same values. Use \code{"b"} or \code{"c"} to
+#'  adjust tmin and tmax before the mean is taken.
 #' 
 #' @references 
 #' Prentice I. C., et al. (1992) Journal of Biogeography, 19(2), 117.

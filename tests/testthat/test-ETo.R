@@ -67,3 +67,16 @@ test_that("error, more than 2 colunms default method", {
   )
 })
 
+
+test_that("latitudes beyond 60 degrees use the 60 degree daylight values", {
+  tmax = c(10, 12, 14)
+  tmin = c(2, 3, 4)
+  p60 = ETo(tmax, tmin, lat = 60, month = 6)$ETo
+  expect_warning(p78 <- ETo(tmax, tmin, lat = 78, month = 6)$ETo, "60")
+  expect_false(is.na(p78))
+  expect_equal(p78, p60)
+  expect_warning(s78 <- ETo(tmax, tmin, lat = -78, month = 1)$ETo, "60")
+  expect_equal(s78, ETo(tmax, tmin, lat = -60, month = 1)$ETo)
+  # within the table, no warning
+  expect_silent(ETo(tmax, tmin, lat = 59, month = 6))
+})
