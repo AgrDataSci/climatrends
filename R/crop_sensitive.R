@@ -38,10 +38,12 @@
 #' \item{hts_max}{high temperature stress using daily MAX temperature,
 #'  and given as the proportion (0 to 1) of days with data in which a 
 #'  certain threshold is exceeded}
-#' \item{hse}{heat stress event, and given as the proportion (0 to 1) of days
-#'  a certain threshold is exceeded for at least two consecutive days}
-#' \item{hse_ms}{heat stress event, and given the maximum number of days 
-#'  a certain threshold is exceeded for at least two consecutive days}
+#' \item{hse}{heat stress event, and given as the proportion (0 to 1) of days 
+#'  with data that belong to a run of at least two consecutive days with daily 
+#'  MAX temperature at or above a given threshold}
+#' \item{hse_ms}{heat stress event, and given as the longest run of consecutive 
+#'  days with daily MAX temperature at or above a given threshold, or 0 when 
+#'  no run lasts two days}
 #' \item{cdi_mean}{crop duration index using daily MEAN temperature, 
 #'  and given as max(Tmean - threshold, 0)}
 #' \item{cdi_max}{crop duration index using daily MAX temperature, 
@@ -399,35 +401,18 @@ crop_sensitive.sf <- function(object, day.one, ..., as.sf = TRUE){
 #' .hse(x)
 #' 
 #' @noRd
-.hse <- function(x, threshold = 31){
+.hse = function(x, threshold = 31){
   
   if (all(is.na(x))) {
     return(NA)
   }
   
-  # days above threshold should be returned as 0s
-  a <- as.integer(x < threshold)
+  # longest run of days at or above the threshold; a missing day ends it
+  a = .longest_run(x >= threshold)
   
-  # get the lengths of each sequence of zeros (0)
-  keep <- rle(a)$values
-  
-  keep <- keep == 0
-  
-  a <- rle(a)$lengths[keep]
-  
-  # if there is no value (empty()) then set as zero
-  if (length(a) == 0) {
-    a <- 0L
-  }
-  # if there is values, take the maximum sequence
-  if (length(a) != 0) {
-    a <- max(a, na.rm = TRUE)
-    a <- as.integer(a)
-  }
-  
-  # if 1 then set to 0
+  # a single day is not an event
   if (a == 1) {
-    a <- 0
+    a = 0L
   }
   
   return(a)
@@ -447,41 +432,17 @@ crop_sensitive.sf <- function(object, day.one, ..., as.sf = TRUE){
 #' .hse2(x)
 #' 
 #' @noRd
-.hse2 <- function(x, threshold = 31){
+.hse2 = function(x, threshold = 31){
   
   if (all(is.na(x))) {
     return(NA)
   }
   
-  # days above threshold should be returned as 0s
-  a <- as.integer(x < threshold)
+  # runs of days at or above the threshold; a missing day ends a run
+  a = .run_lengths(x >= threshold)
   
-  # get the lengths of each sequence of zeros (0)
-  keep <- rle(a)$values
-  
-  keep <- keep == 0
-  
-  a <- rle(a)$lengths[keep]
-  
-  # if there is no value (empty()) then set as zero
-  if (length(a) == 0) {
-    a <- 0L
-  }
-  
-  # if there is values, take the sum of values >= 2
-  if (length(a) != 0) {
-    
-    a[a < 2] <- 0
-    
-    a <- sum(a)
-    
-    l <- length(x)
-    
-    a <- a / l
-    
-  }
-  
-  return(a)
+  # days in events of two days or more, as a proportion of the days with data
+  sum(a[a >= 2]) / sum(!is.na(x))
   
 }
 

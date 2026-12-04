@@ -18,7 +18,9 @@
 #'  \var{day.one} to call for the system data \code{daylight} to find
 #'  the correct value for \var{p} which represents the daily percentage
 #'  of daytime hours in the given month and latitude. Otherwise \var{p} is set 
-#'  to 0.27 as default.
+#'  to 0.27 as default. The latitude is rounded to the nearest 5 degrees. The
+#'  table (Brouwer & Heibloem, 1986) covers latitudes up to 60 degrees north and 
+#'  south; beyond that, \var{p} is taken at 60 degrees, with a warning.
 #'  
 #' The \code{array} method assumes that \var{object} contains climate data available 
 #'  in your R session; this requires an array with two dimensions, 1st dimension 
@@ -286,6 +288,14 @@ ETo.sf = function(object, day.one, ..., Kc = 1, as.sf = TRUE){
 # get p if lat is provided
 .p_daytime = function(lat, month){
   lat = as.data.frame(lat)[, 1]
+  
+  # the FAO table stops at 60 degrees; beyond it, use the 60 degree values
+  beyond = !is.na(lat) & abs(lat) > 60
+  if (any(beyond)) {
+    warning("latitude beyond 60 degrees: the Blaney-Criddle daylight table ",
+            "stops at 60, so p is taken at 60 degrees", call. = FALSE)
+    lat[beyond] = sign(lat[beyond]) * 60
+  }
   
   l = .round5(lat, 5)
   

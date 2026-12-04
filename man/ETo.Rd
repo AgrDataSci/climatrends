@@ -59,7 +59,9 @@ When \var{lat} is provided, it is combined with the month provided in
  \var{day.one} to call for the system data \code{daylight} to find
  the correct value for \var{p} which represents the daily percentage
  of daytime hours in the given month and latitude. Otherwise \var{p} is set 
- to 0.27 as default.
+ to 0.27 as default. The latitude is rounded to the nearest 5 degrees. The
+ table (Brouwer & Heibloem, 1986) covers latitudes up to 60 degrees north and 
+ south; beyond that, \var{p} is taken at 60 degrees, with a warning.
  
 The \code{array} method assumes that \var{object} contains climate data available 
  in your R session; this requires an array with two dimensions, 1st dimension 

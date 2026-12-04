@@ -42,7 +42,7 @@ given) for the length of the time series to be captured}
 A dataframe with rainfall indices:
 \item{MLDS}{maximum length of consecutive dry days, rain < 1 mm (days)}
 \item{MLWS}{maximum length of consecutive wet days, rain >= 1 mm (days)}
-\item{R10mm}{number of heavy precipitation days 10 >= rain < 20 mm (days)}
+\item{R10mm}{number of heavy precipitation days 10 <= rain < 20 mm (days)}
 \item{R20mm}{number of very heavy precipitation days rain >= 20 (days)}
 \item{Rx1day}{maximum 1-day precipitation (mm)}
 \item{Rx5day}{maximum 5-day precipitation (mm)}
@@ -77,6 +77,10 @@ Additional arguments:
 \code{days.before}: optional, an integer for the number of days before 
  \var{day.one} to be included in the timespan.
  
+Missing days: a missing day ends a spell, so MLDS and MLWS never join the 
+ days on either side of a gap. Percentiles, counts and totals use the days 
+ with data. A series with no data returns NA.
+
 # S3 Methods 
 
 The \code{matrix} method assumes that \var{object} contains climate data available in

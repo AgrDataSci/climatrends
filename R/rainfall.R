@@ -33,6 +33,10 @@
 #' \code{days.before}: optional, an integer for the number of days before 
 #'  \var{day.one} to be included in the timespan.
 #'  
+#' Missing days: a missing day ends a spell, so MLDS and MLWS never join the 
+#'  days on either side of a gap. Percentiles, counts and totals use the days 
+#'  with data. A series with no data returns NA.
+#' 
 #' # S3 Methods 
 #' 
 #' The \code{matrix} method assumes that \var{object} contains climate data available in
@@ -49,7 +53,7 @@
 #' @return A dataframe with rainfall indices:
 #' \item{MLDS}{maximum length of consecutive dry days, rain < 1 mm (days)}
 #' \item{MLWS}{maximum length of consecutive wet days, rain >= 1 mm (days)}
-#' \item{R10mm}{number of heavy precipitation days 10 >= rain < 20 mm (days)}
+#' \item{R10mm}{number of heavy precipitation days 10 <= rain < 20 mm (days)}
 #' \item{R20mm}{number of very heavy precipitation days rain >= 20 (days)}
 #' \item{Rx1day}{maximum 1-day precipitation (mm)}
 #' \item{Rx5day}{maximum 5-day precipitation (mm)}
@@ -377,96 +381,48 @@ rainfall.sf <- function(object, day.one, span = NULL, ...,
 #' Maximum length of consecutive dry days
 #' @param x numeric vector
 #' @return the MLDS index, which is the maximum length of consecutive dry days
-#' precipitation < 1 mm
+#' precipitation < 1 mm. A missing day ends a spell
 #' @examples
 #' set.seed(12)
 #' r <- runif(20, 0, 9)
 #' r[c(1,4,9:12,17)] <- 0
 #' climatrends:::.dryspell(r)
 #' @noRd
-.dryspell <- function(x){
+.dryspell = function(x){
+  
   if (all(is.na(x))) {
     return(NA)
   }
   
-  # the function rle is applied
-  # which looks for the sequencies of numbers
-  # in this case, zeros (0)
-  # take the maximum sequence
-  # first all values < 1 are converted to zero (0)
-  ds <- x[!is.na(x)]
-  
-  ds <- ifelse(ds < 1, 0, ds)
-  
-  # get the lengths of each sequence of zeros (0)
-  keep <- rle(ds)$values
-  
-  keep <- keep == 0
-  
-  ds <- rle(ds)$lengths[keep]
-  
-  # if there is no value (empty()) then set as zero
-  # which means there is no dry spell
-  if (length(ds) == 0) {
-    ds <- 0
-  }
-  
-  # if there is values, take the maximum sequence
-  if (length(ds) != 0) {
-    ds <- max(ds, na.rm = TRUE)
-  }
-  
-  return(ds)
+  # a missing day ends the spell
+  .longest_run(x < 1)
   
 }
 
 #' Maximum length of consecutive wet days
 #' @param x numeric vector
 #' @return the MLWS index, which is the maximum length of consecutive wet days
-#' precipitation > 1 mm
+#' precipitation >= 1 mm. A missing day ends a spell
 #' @examples
 #' set.seed(12)
 #' r <- runif(20, 0, 9)
 #' r[c(1,4,9:11)] <- 0.1
 #' climatrends:::.wetspell(r)
 #' @noRd
-.wetspell <- function(x){
+.wetspell = function(x){
   
   if (all(is.na(x))) {
     return(NA)
   }
   
-  # the function rle is applied
-  # which looks for the sequencies of zeros
-  # take the maximum sequence
-  # first all values >= 1 are converted to zero (0)
-  # no precipitation (r < 1) is converted to two (2)
-  ws <- x[!is.na(x)]
+  # a missing day ends the spell
+  .longest_run(x >= 1)
   
-  ws <- ifelse(ws >= 1, 0, 2)
-  
-  # get the lengths of each sequence of zeros (0)
-  keep <- rle(ws)$values
-  
-  keep <- keep == 0
-  
-  ws <- rle(ws)$lengths[keep]
-  
-  # if there is no value (empty()) then set as zero
-  if (length(ws) == 0) {
-    ws <- 0
-  }
-  # if there is values, take the maximum sequence
-  if (length(ws) != 0) {
-    ws <- max(ws, na.rm = TRUE)
-  }
-  
-  return(ws)
 }
 
 #' Heavy precipitation days (10 >= r < 20 mm)
 #' @param x numeric vector
-#' @return the R10mm index, which is number of heavy precipitation days (10 >= r
+#' @return the R10mm index, which is number of heavy precipitation days (10 <= r
 #'  < 20 mm)
 #' @examples
 #' set.seed(12)
