@@ -60,6 +60,10 @@ library("remotes")
 install_github("agrdatasci/climatrends", build_vignettes = TRUE)
 ```
 
+### Python
+
+[pyclimatrends](https://github.com/AgrDataSci/pyclimatrends) ports climatrends to Python, function by function, for people and AI agents that cannot run R. It is tested against values computed with this package and is experimental. It reads daily weather from [environment-data](https://github.com/AgrDataSci/environment-data) instead of fetching NASA POWER. Changes start here, in R, and the port follows.
+
 ## Example
 
 The default method for the function `temperature()` has as the basic input one numeric `vector` with the maximum temperature and one numeric `vector` with the minimum temperature:

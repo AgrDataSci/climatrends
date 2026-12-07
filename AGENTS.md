@@ -41,6 +41,7 @@ Trial coordinates can identify farmers. Never put real coordinates of participan
 - Every fix needs a test in `tests/testthat/` that fails before the fix and passes after it. Prefer known-answer tests on small vectors; tests that call NASA POWER must use `skip_on_cran()` and `skip_if_offline()`. Run `devtools::test()` and `devtools::check()`, and report what was actually run.
 - Record changes in `NEWS.md`, and say when results change.
 - gosset and ClimMob-analysis (https://github.com/AgrDataSci/ClimMob-analysis) use this package. Check them when changing what a function returns.
+- [pyclimatrends](https://github.com/AgrDataSci/pyclimatrends) mirrors this package in Python and is tested against values from it. When a change alters what an exported function returns or accepts, open an issue in pyclimatrends so the port follows. Changes start in R, never in the port.
 - Work on a branch and open a pull request. Do not merge without review and passing checks.
 
 ## Where to find more
